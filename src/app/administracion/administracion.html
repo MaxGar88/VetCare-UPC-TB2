@@ -1,0 +1,52 @@
+
+<section id="panel-administracion" class="contenedor">
+
+  <a routerLink="/"
+     style="display: inline-block; margin-bottom: 24px; padding: 10px 18px; background: #7650a8; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">
+    ← Volver al inicio
+  </a>
+
+  <h2>🐾 Panel de Administración VetCare</h2>
+
+  <p>Gestión de citas veterinarias</p>
+
+  <h3>📋 Listado de citas</h3>
+
+  <p *ngIf="citas.length === 0">
+    No hay citas registradas.
+  </p>
+
+  <div *ngFor="let cita of citas" class="tarjeta">
+
+    <p><strong>Mascota:</strong> {{ cita.mascota }}</p>
+    <p><strong>Propietario:</strong> {{ cita.propietario }}</p>
+    <p><strong>Servicio:</strong> {{ cita.servicio }}</p>
+    <p><strong>Fecha:</strong> {{ cita.fecha }}</p>
+    <p><strong>Hora:</strong> {{ cita.hora }}</p>
+    <p><strong>Estado:</strong> {{ cita.estado }}</p>
+
+    <div class="acciones">
+
+      <button
+        class="confirmar"
+        (click)="cambiarEstado(cita.id, 'Confirmada')">
+        Confirmar
+      </button>
+
+      <button
+        class="completar"
+        (click)="cambiarEstado(cita.id, 'Completada')">
+        Completar
+      </button>
+
+      <button
+        class="cancelar"
+        (click)="cambiarEstado(cita.id, 'Cancelada')">
+        Cancelar
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

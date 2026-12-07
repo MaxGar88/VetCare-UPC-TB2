@@ -1,0 +1,111 @@
+
+<section class="pagina-citas">
+
+  <a routerLink="/"
+     style="display: inline-block; margin-bottom: 24px; padding: 10px 18px; background: #7650a8; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">
+    ← Volver al inicio
+  </a>
+
+  <header class="encabezado-citas">
+    <div>
+      <span class="etiqueta">ATENCION VETERINARIA</span>
+      <h1>Reserva una cita</h1>
+      <p>Programa la atencion que tu mascota necesita.</p>
+    </div>
+    <div class="icono-encabezado">🐾</div>
+  </header>
+
+  <div class="contenido-citas">
+    <section class="panel-formulario">
+      <h2>Datos de la reserva</h2>
+      <p class="descripcion">Completa los siguientes campos para registrar tu cita.</p>
+
+      <form (ngSubmit)="registrarCita()" #formulario="ngForm">
+        <div class="grupo-campo">
+          <label for="mascota">Nombre de la mascota</label>
+          <input id="mascota" type="text" name="mascota"
+            [(ngModel)]="mascota" placeholder="Ej. Max" required>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="propietario">Nombre del propietario</label>
+          <input id="propietario" type="text" name="propietario"
+            [(ngModel)]="propietario" placeholder="Nombre completo" required>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="servicio">Servicio veterinario</label>
+          <select id="servicio" name="servicio"
+            [(ngModel)]="servicio" required>
+            <option value="">Seleccionar servicio</option>
+            <option value="Consulta veterinaria">Consulta veterinaria</option>
+            <option value="Vacunacion">Vacunacion</option>
+            <option value="Desparasitacion">Desparasitacion</option>
+            <option value="Control preventivo">Control preventivo</option>
+          </select>
+        </div>
+
+        <div class="fila-campos">
+          <div class="grupo-campo">
+            <label for="fecha">Fecha de la cita</label>
+            <input id="fecha" type="date" name="fecha"
+              [(ngModel)]="fecha" required>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="hora">Hora de la cita</label>
+            <input id="hora" type="time" name="hora"
+              [(ngModel)]="hora" required>
+          </div>
+        </div>
+
+        <button type="submit" class="boton-reservar">
+          Reservar cita
+        </button>
+      </form>
+    </section>
+
+    <aside class="panel-informacion">
+      <div class="icono-info">🩺</div>
+      <h3>La salud de tu mascota es primero</h3>
+      <p>
+        En VetCare contamos con servicios veterinarios para cuidar
+        el bienestar de tus companeros de vida.
+      </p>
+      <div class="dato-info">
+        <strong>Importante</strong>
+        <span>Verifica que la fecha y hora sean correctas antes de reservar.</span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="listado-citas">
+    <div class="titulo-listado">
+      <div>
+        <h2>Citas registradas</h2>
+        <p>Consulta las reservas realizadas.</p>
+      </div>
+      <span class="contador-citas">{{ citas.length }} citas</span>
+    </div>
+
+    <div *ngIf="citas.length === 0" class="sin-citas">
+      <span>📅</span>
+      <h3>Aun no tienes citas registradas</h3>
+      <p>Cuando registres una reserva, aparecera aqui.</p>
+    </div>
+
+    <div *ngIf="citas.length > 0" class="lista-tarjetas">
+      <article *ngFor="let cita of citas" class="tarjeta-cita">
+        <div class="tarjeta-cabecera">
+          <h3>{{ cita.mascota }}</h3>
+          <span class="estado-cita">{{ cita.estado }}</span>
+        </div>
+        <p><strong>Propietario:</strong> {{ cita.propietario }}</p>
+        <p><strong>Servicio:</strong> {{ cita.servicio }}</p>
+        <p><strong>Fecha:</strong> {{ cita.fecha }}</p>
+        <p><strong>Hora:</strong> {{ cita.hora }}</p>
+      </article>
+    </div>
+  </section>
+
+</section>

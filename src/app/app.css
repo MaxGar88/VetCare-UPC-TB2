@@ -1,0 +1,70 @@
+
+/* Configuración general */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+}
+
+/* Contenedor principal de Angular */
+app-root {
+  display: block;
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+
+router-outlet {
+  display: none;
+}
+
+/* Evitar que el contenido de las páginas quede oculto */
+app-citas,
+app-mascotas,
+app-administracion {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+/* Navegación */
+header,
+nav {
+  position: relative;
+  z-index: 10;
+}
+
+/* Secciones */
+section {
+  scroll-margin-top: 90px;
+}
+
+/* Enlaces */
+a {
+  cursor: pointer;
+}
+
+/* Botones */
+button {
+  cursor: pointer;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}

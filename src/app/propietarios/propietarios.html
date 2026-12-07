@@ -1,0 +1,65 @@
+
+<section class="pagina-propietarios">
+
+  <a routerLink="/" class="volver">← Volver al inicio</a>
+
+  <header class="encabezado">
+    <span class="etiqueta">VETCARE · REGISTRO</span>
+    <h1>Registro de propietarios</h1>
+    <p>Registra tus datos para acceder a nuestros servicios veterinarios.</p>
+  </header>
+
+  <section class="panel">
+    <h2>Datos personales</h2>
+
+    <form (ngSubmit)="registrarPropietario()" #formulario="ngForm">
+
+      <div class="grupo">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          [(ngModel)]="nombre"
+          placeholder="Ingresa tu nombre"
+          required>
+      </div>
+
+      <div class="grupo">
+        <label for="apellido">Apellido</label>
+        <input
+          id="apellido"
+          name="apellido"
+          type="text"
+          [(ngModel)]="apellido"
+          placeholder="Ingresa tu apellido"
+          required>
+      </div>
+
+      <div class="grupo">
+        <label for="correo">Correo electrónico</label>
+        <input
+          id="correo"
+          name="correo"
+          type="email"
+          [(ngModel)]="correo"
+          placeholder="ejemplo@correo.com"
+          required
+          email>
+      </div>
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Registrando...' : 'Registrar propietario' }}
+      </button>
+
+      <p *ngIf="mensaje"
+         class="mensaje"
+         [class.error]="error"
+         role="status">
+        {{ mensaje }}
+      </p>
+
+    </form>
+  </section>
+
+</section>

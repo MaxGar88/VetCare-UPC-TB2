@@ -1,0 +1,390 @@
+
+:host {
+  display: block;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #293342;
+  --morado: #60418c;
+  --morado-oscuro: #49316e;
+  --turquesa: #159b8b;
+  --gris: #687386;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.pagina-citas {
+  min-height: 100vh;
+  padding: 65px 8%;
+  background: #f8f7fb;
+}
+
+.encabezado-citas {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.etiqueta {
+  color: var(--turquesa);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.encabezado-citas h1 {
+  color: var(--morado-oscuro);
+  font-size: clamp(32px, 4vw, 45px);
+  margin: 13px 0;
+}
+
+.encabezado-citas p {
+  color: var(--gris);
+  font-size: 16px;
+}
+
+.contenido-citas {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.panel-formulario {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 8px 35px #30204a0c;
+  border: 1px solid #eeeaf4;
+}
+
+.titulo-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.icono-panel {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #eee8f7;
+  font-size: 27px;
+}
+
+.titulo-panel h2 {
+  color: var(--morado-oscuro);
+  font-size: 23px;
+  margin: 0 0 5px;
+}
+
+.titulo-panel p {
+  color: var(--gris);
+  font-size: 13px;
+  margin: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.grupo-campo label {
+  color: #41495a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #ded9e7;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #343b4b;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--turquesa);
+  box-shadow: 0 0 0 3px #159b8b18;
+}
+
+input::placeholder {
+  color: #a5a8b2;
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.boton-reservar {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 5px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--turquesa);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.boton-reservar:hover {
+  background: #107e72;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #159b8b30;
+}
+
+.nota-formulario {
+  color: var(--gris);
+  text-align: center;
+  font-size: 11px;
+  margin: 0;
+}
+
+.panel-informacion {
+  padding: 35px 28px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #eee7f8, #e2f5ef);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ilustracion-citas {
+  text-align: center;
+  font-size: 75px;
+  padding: 20px 0;
+  filter: drop-shadow(0 8px 8px #49316e15);
+}
+
+.panel-informacion h3 {
+  color: var(--morado-oscuro);
+  font-size: 23px;
+  line-height: 1.3;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.panel-informacion > p {
+  color: var(--gris);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.beneficio {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 17px;
+  padding: 14px;
+  background: #ffffffa8;
+  border-radius: 12px;
+}
+
+.beneficio > span {
+  font-size: 25px;
+}
+
+.beneficio strong,
+.beneficio small {
+  display: block;
+}
+
+.beneficio strong {
+  color: var(--morado-oscuro);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.beneficio small {
+  color: var(--gris);
+  font-size: 11px;
+}
+
+.listado-citas {
+  max-width: 1100px;
+  margin: 65px auto 0;
+}
+
+.titulo-listado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.titulo-listado h2 {
+  color: var(--morado-oscuro);
+  font-size: 27px;
+  margin: 9px 0 0;
+}
+
+.contador {
+  padding: 9px 15px;
+  background: #e9e2f3;
+  color: var(--morado);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.estado-vacio {
+  text-align: center;
+  padding: 40px 20px;
+  background: #ffffff;
+  border: 1px dashed #d8cde6;
+  border-radius: 15px;
+}
+
+.estado-vacio > span {
+  font-size: 45px;
+}
+
+.estado-vacio h3 {
+  color: var(--morado-oscuro);
+  font-size: 18px;
+}
+
+.estado-vacio p {
+  color: var(--gris);
+  font-size: 13px;
+}
+
+.lista-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tarjeta-cita {
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #eeeaf4;
+  border-left: 4px solid var(--turquesa);
+  border-radius: 13px;
+  box-shadow: 0 5px 20px #30204a09;
+}
+
+.tarjeta-cita-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eeeaf4;
+}
+
+.icono-mascota {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7f5f0;
+  border-radius: 11px;
+  font-size: 23px;
+}
+
+.tarjeta-cita-cabecera h3 {
+  color: var(--morado-oscuro);
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.tarjeta-cita-cabecera p {
+  color: var(--gris);
+  font-size: 12px;
+  margin: 0;
+}
+
+.estado-cita {
+  margin-left: auto;
+  padding: 6px 10px;
+  background: #e5f5ed;
+  color: #16845b;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.datos-cita {
+  padding-top: 12px;
+}
+
+.datos-cita p {
+  color: var(--gris);
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.datos-cita strong {
+  color: #424b5b;
+}
+
+@media (max-width: 800px) {
+  .pagina-citas {
+    padding: 45px 5%;
+  }
+
+  .contenido-citas {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-informacion {
+    min-height: 300px;
+  }
+
+  .lista-tarjetas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .panel-formulario {
+    padding: 23px 18px;
+  }
+
+  .fila-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo-listado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .titulo-listado h2 {
+    font-size: 23px;
+  }
+}
